@@ -1,0 +1,217 @@
+
+<div class="pagina">
+
+  <main class="aplicacion">
+
+    <header class="encabezado">
+      <h1>To-do-list App</h1>
+      <p>Organiza tus actividades fácilmente</p>
+    </header>
+
+    @if (pantalla === 'inicio') {
+
+      <section class="contenido">
+
+        <h2>Mis tareas</h2>
+
+        <div class="resumen">
+
+          <div class="contador pendiente">
+            <span>{{ pendientes }}</span>
+            <p>Pendientes</p>
+          </div>
+
+          <div class="contador completada">
+            <span>{{ completadas }}</span>
+            <p>Completadas</p>
+          </div>
+
+        </div>
+
+        <button class="boton-principal"
+                (click)="irAgregar()">
+          + Agregar nueva tarea
+        </button>
+
+        <h3>Lista de tareas</h3>
+
+        @if (tareas.length === 0) {
+
+          <div class="sin-tareas">
+            <p>📋</p>
+            <h3>No tienes tareas registradas</h3>
+            <span>Agrega una tarea para comenzar.</span>
+          </div>
+
+        } @else {
+
+          @for (tarea of tareas; track tarea.id) {
+
+            <div class="tarjeta-tarea">
+
+              <div class="fila-tarea">
+
+                <input
+                  type="checkbox"
+                  [checked]="tarea.completada"
+                  (change)="cambiarEstado(tarea)"
+                  [attr.aria-label]="'Completar ' + tarea.nombre">
+
+                <div class="informacion-tarea">
+
+                  <h4 [class.tachado]="tarea.completada">
+                    {{ tarea.nombre }}
+                  </h4>
+
+                  <span class="etiqueta">
+                    {{ tarea.tipo }}
+                  </span>
+
+                  <p>
+                    {{ tarea.completada
+                       ? 'Completada'
+                       : 'Pendiente' }}
+                  </p>
+
+                </div>
+
+              </div>
+
+              <div class="acciones">
+
+                <button class="boton-detalles"
+                        (click)="verDetalles(tarea)">
+                  Ver detalles
+                </button>
+
+                <button class="boton-eliminar"
+                        (click)="eliminarTarea(tarea)">
+                  Eliminar
+                </button>
+
+              </div>
+
+            </div>
+
+          }
+
+        }
+
+      </section>
+
+    }
+
+    @if (pantalla === 'agregar') {
+
+      <section class="contenido">
+
+        <button class="volver" (click)="irInicio()">
+          ← Volver
+        </button>
+
+        <h2>Nueva tarea</h2>
+
+        <form (ngSubmit)="agregarTarea()">
+
+          <label for="nombre">Nombre de la tarea</label>
+
+          <input
+            id="nombre"
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            placeholder="Ej. Estudiar Angular"
+            maxlength="100"
+            required>
+
+          <label for="descripcion">Descripción</label>
+
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            [(ngModel)]="descripcion"
+            rows="5"
+            placeholder="Escribe los detalles de tu tarea"
+            required>
+          </textarea>
+
+          <label for="tipo">Tipo de tarea</label>
+
+          <select
+            id="tipo"
+            name="tipo"
+            [(ngModel)]="tipo">
+
+            <option value="Trabajo">Trabajo</option>
+            <option value="Casa">Casa</option>
+            <option value="Negocios">Negocios</option>
+
+          </select>
+
+          <button type="submit"
+                  class="boton-principal">
+            Guardar tarea
+          </button>
+
+        </form>
+
+      </section>
+
+    }
+
+    @if (pantalla === 'detalles' && tareaSeleccionada) {
+
+      <section class="contenido">
+
+        <button class="volver" (click)="irInicio()">
+          ← Volver
+        </button>
+
+        <h2>Detalles de la tarea</h2>
+
+        <div class="tarjeta-detalles">
+
+          <h3>{{ tareaSeleccionada.nombre }}</h3>
+
+          <p><strong>Descripción:</strong></p>
+          <p>{{ tareaSeleccionada.descripcion }}</p>
+
+          <p>
+            <strong>Tipo:</strong>
+            {{ tareaSeleccionada.tipo }}
+          </p>
+
+          <p>
+            <strong>Estado:</strong>
+            {{ tareaSeleccionada.completada
+               ? 'Completada'
+               : 'Pendiente' }}
+          </p>
+
+          <button class="boton-principal"
+                  (click)="cambiarEstado(tareaSeleccionada)">
+
+            {{ tareaSeleccionada.completada
+               ? 'Marcar como pendiente'
+               : 'Marcar como completada' }}
+
+          </button>
+
+          <button class="boton-eliminar eliminar-detalle"
+                  (click)="eliminarTarea(tareaSeleccionada)">
+            Eliminar tarea
+          </button>
+
+        </div>
+
+      </section>
+
+    }
+
+    <footer>
+      To-do-list App | 25001064
+    </footer>
+
+  </main>
+
+</div>

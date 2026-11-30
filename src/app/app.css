@@ -1,0 +1,265 @@
+
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.pagina {
+  min-height: 100vh;
+  background: #eaf4f1;
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.aplicacion {
+  width: 100%;
+  max-width: 430px;
+  min-height: 760px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px #00000018;
+}
+
+.encabezado {
+  background: #16836c;
+  color: white;
+  text-align: center;
+  padding: 30px 16px;
+}
+
+.encabezado h1 {
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+
+.encabezado p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.contenido {
+  padding: 24px;
+}
+
+.contenido h2 {
+  color: #263b34;
+  font-size: 23px;
+  margin: 8px 0 24px;
+}
+
+.contenido h3 {
+  color: #263b34;
+  font-size: 17px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.contador {
+  text-align: center;
+  padding: 22px 10px;
+  border-radius: 14px;
+}
+
+.contador span {
+  display: block;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.contador p {
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.pendiente {
+  background: #fff1db;
+  color: #a66b17;
+}
+
+.completada {
+  background: #e1f4e8;
+  color: #16836c;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.boton-principal {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: #16836c;
+  color: white;
+  font-size: 15px;
+  margin: 22px 0;
+}
+
+.tarjeta-tarea {
+  background: #f7fbf9;
+  border: 1px solid #dce8e2;
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.fila-tarea {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.fila-tarea input {
+  width: 20px;
+  height: 20px;
+  accent-color: #16836c;
+}
+
+.informacion-tarea {
+  flex: 1;
+  min-width: 0;
+}
+
+.informacion-tarea h4 {
+  font-size: 16px;
+  margin: 0 0 9px;
+  color: #263b34;
+}
+
+.informacion-tarea p {
+  font-size: 12px;
+  color: #647a70;
+}
+
+.tachado {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: #e2f2ed;
+  color: #16836c;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.boton-detalles,
+.boton-eliminar {
+  flex: 1;
+  padding: 12px 8px;
+  font-size: 13px;
+}
+
+.boton-detalles {
+  background: #e2f2ed;
+  color: #16836c;
+}
+
+.boton-eliminar {
+  background: #fde8e8;
+  color: #b32b2b;
+}
+
+.volver {
+  background: #edf5f1;
+  color: #16836c;
+  padding: 12px 17px;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #263b34;
+  margin-bottom: 8px;
+}
+
+form input,
+form textarea,
+form select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #263b34;
+  background: #f8fbfa;
+  border: 1px solid #dce8e2;
+  border-radius: 9px;
+  margin-bottom: 22px;
+}
+
+form textarea {
+  resize: vertical;
+}
+
+.tarjeta-detalles {
+  background: #f8fbfa;
+  border: 1px solid #dce8e2;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.tarjeta-detalles p {
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.eliminar-detalle {
+  width: 100%;
+}
+
+.sin-tareas {
+  text-align: center;
+  padding: 30px 15px;
+  border: 1px dashed #dce8e2;
+  border-radius: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #8c9c96;
+  font-size: 11px;
+  padding: 20px;
+}
+
+@media (max-width: 480px) {
+  .pagina {
+    padding: 0;
+  }
+
+  .aplicacion {
+    max-width: none;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+}
