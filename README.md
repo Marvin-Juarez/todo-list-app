@@ -1,59 +1,70 @@
-# TodoListApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+# To-do-list App
 
-## Development server
+## Descripción
 
-To start a local development server, run:
+To-do-list App es una aplicación web para móviles desarrollada con Angular que permite organizar y administrar tareas personales.
 
-```bash
-ng serve
-```
+Este proyecto fue realizado para el curso Introducción al Desarrollo de Aplicaciones Móviles de la Universidad Galileo.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Estudiante:** Marvin Eduardo Juárez Torres  
+**Carné:** 25001064
 
-## Code scaffolding
+## Funcionalidades
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Agregar tareas con nombre, descripción y categoría.
+- Clasificar las tareas en Trabajo, Casa o Negocios.
+- Visualizar las tareas pendientes y completadas.
+- Marcar tareas como completadas o pendientes.
+- Consultar los detalles de cada tarea.
+- Eliminar tareas.
+- Guardar las tareas localmente en el navegador mediante localStorage.
 
-```bash
-ng generate component component-name
-```
+## Tecnologías utilizadas
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Angular
+- TypeScript
+- HTML
+- CSS
+- Node.js y npm
 
-```bash
-ng generate --help
-```
+## Requisitos
 
-## Building
+Tener instalados Node.js y npm.
 
-To build the project run:
+## Instalación y ejecución
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Descargar o clonar este repositorio.
+2. Abrir una terminal dentro de la carpeta del proyecto.
+3. Instalar las dependencias:
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+4. Ejecutar la aplicación:
 
 ```bash
-ng e2e
+npx ng serve --open
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+5. Abrir en el navegador:
 
-## Additional Resources
+http://localhost:4200
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Instrucciones de uso
+
+1. Abrir la aplicación.
+2. Seleccionar "Agregar nueva tarea".
+3. Ingresar el nombre y la descripción.
+4. Elegir la categoría: Trabajo, Casa o Negocios.
+5. Presionar "Guardar tarea".
+6. Consultar la lista de tareas.
+7. Marcar una tarea como completada, consultar sus detalles o eliminarla.
+
+## Almacenamiento
+
+Las tareas se guardan mediante localStorage, por lo que permanecen disponibles al actualizar o cerrar el navegador.
+
+Los datos se almacenan localmente en el navegador utilizado y no se sincronizan entre dispositivos.
+
